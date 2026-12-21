@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --canvas: #faf9f6;
+  --surface: #ffffff;
+  --ink: #111827;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --accent: #0f4c5c;
+  --accent-hover: #0b3a47;
+  --confirmed: #0f766e;
+  --confirmed-bg: #f0fdfa;
+  --vague: #b45309;
+  --vague-bg: #fffbeb;
+  --missing: #9f1239;
+  --missing-bg: #fff1f2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+}
+
+.font-mono-evidence {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.bg-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Smooth print layout for briefs */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
